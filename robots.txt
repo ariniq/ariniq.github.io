@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Disallow: /netlify/
+Disallow: /api/
+Disallow: /*.json$
+
+# AI Crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://ariniq.com/sitemap.xml

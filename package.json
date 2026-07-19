@@ -1,0 +1,29 @@
+{
+  "name": "ariniq",
+  "version": "9.0.0",
+  "description": "ARINIQ · 이아린 작가 공식 홈페이지 · ARTSPOON 흡수 · 원챗동행 통합",
+  "author": "ARIN LEE <kirinlee@naver.com>",
+  "license": "UNLICENSED",
+  "homepage": "https://ariniq.com",
+  "scripts": {
+    "start":       "python3 -m http.server 8000",
+    "dev":         "netlify dev",
+    "check":       "node -e \"const fs=require('fs'),p=require('path');fs.readdirSync('js').filter(f=>f.endsWith('.js')).forEach(f=>{try{new Function(fs.readFileSync('js/'+f,'utf8'));console.log('✓ js/'+f)}catch(e){console.error('✗ js/'+f,e.message)}})\"",
+    "deploy":      "bash deploy.sh",
+    "deploy:preview": "netlify deploy",
+    "deploy:prod": "netlify deploy --prod",
+    "firebase:init":    "firebase login && firebase init",
+    "firebase:deploy":  "firebase deploy",
+    "firebase:rules":   "firebase deploy --only firestore:rules,storage:rules",
+    "vercel:deploy":    "vercel --prod",
+    "sitemap:submit":   "echo '💡 Google Search Console에서 https://ariniq.com/sitemap.xml 을 수동 제출하세요'"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.10.0",
+    "firebase-tools": "^13.0.0",
+    "vercel": "^33.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "ARINIQ · 이아린 작가 공식 홈페이지",
+  "short_name": "ARINIQ",
+  "description": "아리니크(ARINIQ) 이아린 작가의 공식 홈페이지 — 자연을 통해 삶의 균형을 이야기하는 사진 예술 작업",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#faf6ef",
+  "theme_color": "#c9a876",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "categories": ["art", "photography", "lifestyle", "gallery"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%23c9a876'/%3E%3Ctext x='256' y='340' text-anchor='middle' font-family='Cormorant Garamond, serif' font-size='300' fill='white' font-weight='300'%3EA%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23c9a876'/%3E%3Ctext x='96' y='128' text-anchor='middle' font-family='serif' font-size='110' fill='white'%3EA%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "갤러리",
+      "short_name": "Gallery",
+      "description": "작품 갤러리 바로가기",
+      "url": "/#gallery",
+      "icons": [{ "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='20' fill='%23c9a876'/%3E%3Ctext x='48' y='68' text-anchor='middle' font-size='50'%3E🎨%3C/text%3E%3C/svg%3E", "sizes": "96x96" }]
+    },
+    {
+      "name": "원챗동행",
+      "short_name": "OneChat",
+      "description": "원챗동행 AI 상담",
+      "url": "/#onechat",
+      "icons": [{ "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='20' fill='%23c94d5a'/%3E%3Ctext x='48' y='68' text-anchor='middle' font-size='50'%3E💬%3C/text%3E%3C/svg%3E", "sizes": "96x96" }]
+    },
+    {
+      "name": "VIP 뷰잉룸",
+      "short_name": "VIP",
+      "description": "프라이빗 컬렉터 라운지",
+      "url": "/#viewing-room",
+      "icons": [{ "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='20' fill='%232a2419'/%3E%3Ctext x='48' y='68' text-anchor='middle' font-size='50' fill='%23c9a876'%3E👑%3C/text%3E%3C/svg%3E", "sizes": "96x96" }]
+    }
+  ],
+  "prefer_related_applications": false,
+  "display_override": ["window-controls-overlay", "standalone", "browser"]
+}

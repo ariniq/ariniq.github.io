@@ -1,0 +1,81 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ─── 헬퍼 ───
+    function isSignedIn()   { return request.auth != null; }
+    function isOwner(uid)   { return isSignedIn() && request.auth.uid == uid; }
+    function isAdmin()      { return isSignedIn() && request.auth.token.admin == true; }
+    function isValidString(v, min, max) {
+      return v is string && v.size() >= min && v.size() <= max;
+    }
+
+    // ─── 작품 컬렉션 ───
+    match /artworks/{doc} {
+      allow read: if true;                                        // 공개 열람
+      allow create: if isAdmin()
+                    && isValidString(request.resource.data.title, 1, 200)
+                    && request.resource.data.owner is string;
+      allow update, delete: if isAdmin()
+                           || isOwner(resource.data.owner);
+    }
+
+    // ─── 방명록 ───
+    match /guestbook/{doc} {
+      allow read: if true;
+      allow create: if isSignedIn()
+                    && isValidString(request.resource.data.message, 1, 2000)
+                    && request.resource.data.authorUid == request.auth.uid;
+      allow update: if false;                                     // 편집 불가
+      allow delete: if isAdmin() || isOwner(resource.data.authorUid);
+    }
+
+    // ─── VIP 멤버십 신청 ───
+    match /vip_applications/{doc} {
+      allow read: if isAdmin() || isOwner(resource.data.applicantUid);
+      allow create: if isSignedIn()
+                    && request.resource.data.applicantUid == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
+    // ─── 구매 · 결제 기록 ───
+    match /purchases/{doc} {
+      allow read: if isAdmin() || isOwner(resource.data.buyerUid);
+      allow create: if isSignedIn()
+                    && request.resource.data.buyerUid == request.auth.uid;
+      allow update, delete: if isAdmin();                         // 클라이언트 임의 변경 금지
+    }
+
+    // ─── 폴더 (관리자 전용) ───
+    match /folders/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ─── AI Docent 결과 캐시 ───
+    match /docent_cache/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ─── 사용자 프로필 ───
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid);
+      allow update: if isOwner(uid) &&
+                       (!('admin' in request.resource.data)         // admin 필드 자체 상승 방지
+                        || resource.data.admin == request.resource.data.admin);
+      allow delete: if isAdmin();
+    }
+
+    // ─── 활동 로그 (관리자 전용) ───
+    match /activity_log/{doc} {
+      allow read, write: if isAdmin();
+    }
+
+    // ─── 기본 거부 ───
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
